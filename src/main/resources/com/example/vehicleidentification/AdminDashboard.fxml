@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane fx:id="rootPane" styleClass="dashboard-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vehicleidentification.AdminDashboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-nav" spacing="15.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/></padding>
+            <children>
+                <Label styleClass="brand-title" text="⚙️ Admin Module"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleLogout" styleClass="logout-button-nav" text="Logout"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scrollpane">
+            <VBox spacing="15.0" styleClass="main-content">
+                <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                <Label styleClass="title-label" text="Admin Dashboard"/>
+                <Label styleClass="subtitle-label" text="Block or Unblock user access"/>
+
+                <!-- Add User Section -->
+                <TitledPane text="➕ Add New User" expanded="true" styleClass="admin-panel">
+                    <VBox spacing="10.0">
+                        <TextField fx:id="newEmailField" promptText="Email"/>
+                        <PasswordField fx:id="newPasswordField" promptText="Password"/>
+                        <TextField fx:id="newNameField" promptText="Full Name"/>
+                        <ComboBox fx:id="roleComboBox" promptText="Select Role">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="police"/>
+                                    <String fx:value="insurance"/>
+                                    <String fx:value="customer"/>
+                                    <String fx:value="workshop"/>
+                                    <String fx:value="admin"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                        <Button onAction="#handleAddUser" styleClass="module-button" text="Create User"/>
+                    </VBox>
+                </TitledPane>
+
+                <!-- User List Section -->
+                <TitledPane text="👥 Registered Users" expanded="true" styleClass="admin-panel">
+                    <TableView fx:id="usersTable" styleClass="admin-table">
+                        <columns>
+                            <TableColumn fx:id="emailColumn" text="Email" prefWidth="180"/>
+                            <TableColumn fx:id="nameColumn" text="Name" prefWidth="150"/>
+                            <TableColumn fx:id="roleColumn" text="Role" prefWidth="100"/>
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100"/>
+                            <TableColumn fx:id="actionColumn" text="Action" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </TitledPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

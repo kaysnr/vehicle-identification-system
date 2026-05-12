@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" styleClass="dashboard-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vehicleidentification.CustomerDashboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-nav" spacing="15.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/></padding>
+            <children>
+                <Label styleClass="brand-title" text="👤 Customer Module"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleLogout" styleClass="logout-button-nav" text="Logout"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane styleClass="main-content">
+            <tabs>
+                <!-- My Vehicles Tab -->
+                <Tab text="🚗 My Vehicles" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+                        <Label styleClass="section-title" text="Your Registered Vehicles"/>
+                        <TableView fx:id="vehiclesTable" styleClass="customer-table">
+                            <columns>
+                                <TableColumn fx:id="regNumberColumn" text="Reg. No." prefWidth="100"/>
+                                <TableColumn fx:id="makeColumn" text="Make" prefWidth="100"/>
+                                <TableColumn fx:id="modelColumn" text="Model" prefWidth="100"/>
+                                <TableColumn fx:id="yearColumn" text="Year" prefWidth="80"/>
+                                <TableColumn fx:id="serviceCountColumn" text="Services" prefWidth="80"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- Queries Tab -->
+                <Tab text=" Queries" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <TitledPane text="➕ Submit New Query" expanded="true">
+                            <VBox spacing="10.0">
+                                <ComboBox fx:id="vehicleComboBox" promptText="Select Vehicle"/>
+                                <TextArea fx:id="queryTextArea" promptText="Enter your query (max 100 chars)"
+                                          prefHeight="80" wrapText="true"/>
+                                <Button fx:id="submitQueryButton" onAction="#handleSubmitQuery"
+                                        styleClass="module-button" text="Submit Query"/>
+                            </VBox>
+                        </TitledPane>
+
+                        <Label styleClass="section-title" text="Your Query History"/>
+                        <TableView fx:id="queriesTable" styleClass="customer-table">
+                            <columns>
+                                <TableColumn fx:id="queryVehicleColumn" text="Vehicle" prefWidth="200"/>
+                                <TableColumn fx:id="queryDateColumn" text="Date" prefWidth="100"/>
+                                <TableColumn fx:id="queryTextColumn" text="Query" prefWidth="200"/>
+                                <TableColumn fx:id="statusColumn" text="Status" prefWidth="80"/>
+                                <TableColumn fx:id="responseColumn" text="Response" prefWidth="200"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

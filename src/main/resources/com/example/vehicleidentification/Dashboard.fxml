@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="rootPane" styleClass="dashboard-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.vehicleidentification.DashboardController">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <VBox styleClass="top-nav">
+            <!-- Header Section -->
+            <HBox alignment="CENTER_LEFT" styleClass="header-section" spacing="15.0">
+                <padding>
+                    <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                </padding>
+                <children>
+                    <Label styleClass="logo-icon" text="🚗" />
+                    <VBox spacing="1.0">
+                        <Label styleClass="brand-title" text="VIS" />
+                        <Label styleClass="brand-subtitle" text="Vehicle Identification System" />
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS" />
+                    <!-- Login button - shows when not logged in -->
+                    <Button fx:id="loginButton" onAction="#handleLoginNav" styleClass="profile-button" text="🔒 Login" />
+                </children>
+            </HBox>
+
+            <!-- Navigation Menu -->
+            <HBox alignment="CENTER_LEFT" styleClass="nav-menu" spacing="20.0">
+                <padding>
+                    <Insets bottom="8.0" left="20.0" right="20.0" top="8.0" />
+                </padding>
+                <children>
+                    <Button onAction="#handleHome" styleClass="nav-button" text="HOME" />
+                    <MenuButton styleClass="nav-menubutton" text="ABOUT ▾">
+                        <items>
+                            <MenuItem onAction="#handleAbout" text="About System" />
+                        </items>
+                    </MenuButton>
+                    <Button onAction="#handleModules" styleClass="nav-button" text="MODULES" />
+                </children>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="main-scrollpane">
+            <VBox spacing="20.0" styleClass="main-content">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                </padding>
+
+                <!-- Welcome Section -->
+                <VBox alignment="CENTER" spacing="10.0">
+                    <Label styleClass="hero-title" text="Welcome to VIS" />
+                    <Label styleClass="hero-subtitle" text="Select a module to get started" wrapText="true" />
+                </VBox>
+
+                <!-- Modules Section -->
+                <Label styleClass="section-title" text="Modules" />
+
+                <GridPane hgap="15.0" vgap="15.0">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" percentWidth="50.0" />
+                        <ColumnConstraints halignment="CENTER" hgrow="ALWAYS" percentWidth="50.0" />
+                    </columnConstraints>
+                    <!-- Added 3rd row constraint for Admin module -->
+                    <rowConstraints>
+                        <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
+                        <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
+                        <RowConstraints valignment="CENTER" vgrow="ALWAYS" />
+                    </rowConstraints>
+
+                    <!-- Workshop Module -->
+                    <VBox alignment="CENTER" styleClass="module-card" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="module-icon" text="🔧" />
+                        <Label styleClass="module-title" text="Workshop" />
+                        <Label styleClass="module-description" text="Vehicle registration &amp; service records" wrapText="true" />
+                        <Button onAction="#goToWorkshopLogin" styleClass="module-button" text="Access" />
+                    </VBox>
+
+                    <!-- Insurance Module -->
+                    <VBox alignment="CENTER" styleClass="module-card" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="module-icon" text="📄" />
+                        <Label styleClass="module-title" text="Insurance" />
+                        <Label styleClass="module-description" text="Track policies &amp; claims" wrapText="true" />
+                        <Button onAction="#goToInsuranceLogin" styleClass="module-button" text="Access" />
+                    </VBox>
+
+                    <!-- Police Module -->
+                    <VBox alignment="CENTER" styleClass="module-card" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="module-icon" text="👮" />
+                        <Label styleClass="module-title" text="Police" />
+                        <Label styleClass="module-description" text="Verify documents &amp; reports" wrapText="true" />
+                        <Button onAction="#goToPoliceLogin" styleClass="module-button" text="Access" />
+                    </VBox>
+
+                    <!-- Customer Module -->
+                    <VBox alignment="CENTER" styleClass="module-card" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="module-icon" text="👤" />
+                        <Label styleClass="module-title" text="Customer" />
+                        <Label styleClass="module-description" text="View vehicle info &amp; queries" wrapText="true" />
+                        <Button onAction="#goToCustomerLogin" styleClass="module-button" text="Access" />
+                    </VBox>
+
+                    <!-- Admin Module (NEW) -->
+                    <VBox alignment="CENTER" styleClass="module-card" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                        <Label styleClass="module-icon" text="⚙️" />
+                        <Label styleClass="module-title" text="Admin" />
+                        <Label styleClass="module-description" text="Manage users and permissions" wrapText="true" />
+                        <Button onAction="#goToAdminLogin" styleClass="module-button" text="Access" />
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

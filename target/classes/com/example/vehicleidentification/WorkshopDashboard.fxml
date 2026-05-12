@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane fx:id="rootPane" styleClass="dashboard-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vehicleidentification.WorkshopDashboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-nav" spacing="15.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/></padding>
+            <children>
+                <Label styleClass="brand-title" text="🔧 Workshop Module"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleLogout" styleClass="logout-button-nav" text="Logout"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane styleClass="main-content">
+            <tabs>
+                <!-- ========== VEHICLES TAB ========== -->
+                <Tab text="🚗 Vehicles" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <!-- Add Vehicle Form -->
+                        <TitledPane text="➕ Register New Vehicle" expanded="false">
+                            <GridPane hgap="10" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+
+                                <Label text="Registration Number:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <TextField fx:id="regNumberField" promptText="e.g., 12345" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                <Label text="Make:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <TextField fx:id="makeField" promptText="e.g., Toyota" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="Model:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="modelField" promptText="e.g., Corolla" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                                <Label text="Year:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <DatePicker fx:id="yearPicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Label text="Owner ID:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <TextField fx:id="ownerIdField" promptText="Optional - Customer ID" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                                <Button onAction="#handleAddVehicle" styleClass="module-button"
+                                        text="Register Vehicle" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            </GridPane>
+                        </TitledPane>
+
+                        <!-- Vehicles Table -->
+                        <TitledPane text="📋 Registered Vehicles" expanded="true">
+                            <TableView fx:id="vehiclesTable" styleClass="workshop-table">
+                                <columns>
+                                    <TableColumn fx:id="regNumberColumn" text="Reg. No." prefWidth="100"/>
+                                    <TableColumn fx:id="makeColumn" text="Make" prefWidth="100"/>
+                                    <TableColumn fx:id="modelColumn" text="Model" prefWidth="100"/>
+                                    <TableColumn fx:id="yearColumn" text="Year" prefWidth="80"/>
+                                    <TableColumn fx:id="ownerColumn" text="Owner" prefWidth="150"/>
+                                    <TableColumn fx:id="vehicleActionColumn" text="Actions" prefWidth="120"/>
+                                </columns>
+                            </TableView>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+
+                <!-- ========== SERVICE RECORDS TAB ========== -->
+                <Tab text="🔧 Service Records" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <!-- Add Service Form -->
+                        <TitledPane text="➕ Add Service Record" expanded="false">
+                            <GridPane hgap="10" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+
+                                <Label text="Select Vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="vehicleComboBox" promptText="Choose vehicle"
+                                          GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                <Label text="Service Date:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <DatePicker fx:id="serviceDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="Service Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <ComboBox fx:id="serviceTypeComboBox" promptText="Select type" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <items>
+                                        <FXCollections fx:factory="observableArrayList">
+                                            <String fx:value="Oil Change"/>
+                                            <String fx:value="Tire Rotation"/>
+                                            <String fx:value="Brake Service"/>
+                                            <String fx:value="Engine Repair"/>
+                                            <String fx:value="Electrical"/>
+                                            <String fx:value="Other"/>
+                                        </FXCollections>
+                                    </items>
+                                </ComboBox>
+
+                                <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <TextArea fx:id="descriptionArea" prefHeight="60" promptText="Service details..."
+                                          GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Label text="Cost:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <TextField fx:id="costField" promptText="e.g., 75" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                                <Button onAction="#handleAddService" styleClass="module-button"
+                                        text="Add Service Record" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            </GridPane>
+                        </TitledPane>
+
+                        <!-- Service Records Table -->
+                        <TitledPane text="📋 All Service Records" expanded="true">
+                            <TableView fx:id="servicesTable" styleClass="workshop-table">
+                                <columns>
+                                    <TableColumn fx:id="serviceVehicleColumn" text="Vehicle" prefWidth="220"/>
+                                    <TableColumn fx:id="serviceDateColumn" text="Date" prefWidth="100"/>
+                                    <TableColumn fx:id="serviceTypeColumn" text="Type" prefWidth="120"/>
+                                    <TableColumn fx:id="serviceDescColumn" text="Description" prefWidth="180"/>
+                                    <TableColumn fx:id="serviceCostColumn" text="Cost" prefWidth="80"/>
+                                    <TableColumn fx:id="serviceActionColumn" text="Actions" prefWidth="100"/>
+                                </columns>
+                            </TableView>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+
+                <!-- ========== REPORTS TAB ========== -->
+                <Tab text="📊 Reports" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <Label styleClass="section-title" text="Vehicle Service Summary"/>
+                        <TableView fx:id="summaryTable" styleClass="workshop-table">
+                            <columns>
+                                <TableColumn fx:id="summaryRegColumn" text="Reg. No." prefWidth="100"/>
+                                <TableColumn fx:id="summaryVehicleColumn" text="Vehicle" prefWidth="200"/>
+                                <TableColumn fx:id="summaryCountColumn" text="Services" prefWidth="80"/>
+                                <TableColumn fx:id="summaryTotalColumn" text="Total Cost" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+
+                        <Label styleClass="section-title" text="Recent Services (Last 30 Days)"/>
+                        <TableView fx:id="recentTable" styleClass="workshop-table">
+                            <columns>
+                                <TableColumn fx:id="recentVehicleColumn" text="Vehicle" prefWidth="220"/>
+                                <TableColumn fx:id="recentDateColumn" text="Date" prefWidth="100"/>
+                                <TableColumn fx:id="recentTypeColumn" text="Type" prefWidth="120"/>
+                                <TableColumn fx:id="recentCostColumn" text="Cost" prefWidth="80"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane fx:id="rootPane" styleClass="dashboard-root"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vehicleidentification.InsuranceDashboardController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-nav" spacing="15.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/></padding>
+            <children>
+                <Label styleClass="brand-title" text="📄 Insurance Module"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleLogout" styleClass="logout-button-nav" text="Logout"/>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane styleClass="main-content">
+            <tabs>
+                <!-- Policies Tab -->
+                <Tab text="📋 Policies" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <TitledPane text="➕ Add New Policy" expanded="false">
+                            <GridPane hgap="10" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+
+                                <Label text="Vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="vehicleComboBox" promptText="Select vehicle" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                <Label text="Company:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <TextField fx:id="companyField" promptText="e.g., State Farm" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="Policy Number:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="policyNumberField" promptText="e.g., POL-2024-001" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                                <Label text="Start Date:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <DatePicker fx:id="startDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Label text="End Date:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <DatePicker fx:id="endDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                                <Label text="Coverage:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                                <TextField fx:id="coverageField" promptText="e.g., Full Coverage" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                                <Button onAction="#handleAddPolicy" styleClass="module-button"
+                                        text="Create Policy" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                            </GridPane>
+                        </TitledPane>
+
+                        <TitledPane text="📊 All Policies" expanded="true">
+                            <TableView fx:id="policiesTable" styleClass="insurance-table">
+                                <columns>
+                                    <TableColumn fx:id="policyRegColumn" text="Vehicle" prefWidth="220"/>
+                                    <TableColumn fx:id="policyCompanyColumn" text="Company" prefWidth="120"/>
+                                    <TableColumn fx:id="policyNumberColumn" text="Policy #" prefWidth="130"/>
+                                    <TableColumn fx:id="policyStartColumn" text="Start" prefWidth="90"/>
+                                    <TableColumn fx:id="policyEndColumn" text="End" prefWidth="90"/>
+                                    <TableColumn fx:id="policyStatusColumn" text="Status" prefWidth="100"/>
+                                    <TableColumn fx:id="policyActionColumn" text="Action" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+
+                <!-- Claims Tab -->
+                <Tab text="⚡ Claims" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <TitledPane text="➕ Submit New Claim" expanded="false">
+                            <GridPane hgap="10" vgap="10">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="70"/>
+                                </columnConstraints>
+
+                                <Label text="Policy:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="policyComboBox" promptText="Select policy" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                                <Label text="Claim Date:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <DatePicker fx:id="claimDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="Amount ($):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="claimAmountField" promptText="e.g., 1500" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                                <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <ComboBox fx:id="claimStatusComboBox" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Button onAction="#handleSubmitClaim" styleClass="module-button"
+                                        text="Submit Claim" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            </GridPane>
+                        </TitledPane>
+
+                        <TitledPane text="📋 All Claims" expanded="true">
+                            <TableView fx:id="claimsTable" styleClass="insurance-table">
+                                <columns>
+                                    <TableColumn fx:id="claimPolicyColumn" text="Policy #" prefWidth="120"/>
+                                    <TableColumn fx:id="claimVehicleColumn" text="Vehicle" prefWidth="200"/>
+                                    <TableColumn fx:id="claimDateColumn" text="Date" prefWidth="100"/>
+                                    <TableColumn fx:id="claimAmountColumn" text="Amount" prefWidth="90"/>
+                                    <TableColumn fx:id="claimStatusColumn" text="Status" prefWidth="110"/>
+                                    <TableColumn fx:id="claimActionColumn" text="Update" prefWidth="110"/>
+                                </columns>
+                            </TableView>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+
+                <!-- Reports Tab -->
+                <Tab text="📈 Reports" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+                        <Label styleClass="section-title" text="Insurance Company Summary"/>
+                        <TableView fx:id="summaryTable" styleClass="insurance-table">
+                            <columns>
+                                <TableColumn fx:id="summaryCompanyColumn" text="Company" prefWidth="180"/>
+                                <TableColumn fx:id="summaryPoliciesColumn" text="Policies" prefWidth="90"/>
+                                <TableColumn fx:id="summaryClaimsColumn" text="Claims" prefWidth="150"/>
+                                <TableColumn fx:id="summaryAmountColumn" text="Total Paid" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+
+                        <Label styleClass="section-title" text="⚠️ Expiring Policies (Next 30 Days)"/>
+                        <TableView fx:id="expiringTable" styleClass="insurance-table">
+                            <columns>
+                                <TableColumn text="Policy" prefWidth="130"/>
+                                <TableColumn text="Vehicle" prefWidth="200"/>
+                                <TableColumn text="Company" prefWidth="120"/>
+                                <TableColumn text="Expires" prefWidth="100"/>
+                                <TableColumn text="Days Left" prefWidth="90"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<BorderPane fx:id="rootPane" styleClass="dashboard-root"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.vehicleidentification.PoliceDashboardController">
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="top-nav" spacing="15.0">
+            <padding><Insets bottom="10.0" left="20.0" right="20.0" top="10.0"/></padding>
+            <children>
+                <Label styleClass="brand-title" text="👮 Police Module"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button onAction="#handleLogout" styleClass="logout-button-nav" text="Logout"/>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TabPane styleClass="main-content">
+            <tabs>
+                <Tab text="📝 Reports" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+                        <TitledPane text="➕ Add Report" expanded="false">
+                            <GridPane hgap="10" vgap="10">
+                                <columnConstraints><ColumnConstraints percentWidth="30"/><ColumnConstraints percentWidth="70"/></columnConstraints>
+                                <Label text="Vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="reportVehicleCombo" promptText="Select vehicle" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <DatePicker fx:id="reportDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <ComboBox fx:id="reportTypeCombo" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                    <items><FXCollections fx:factory="observableArrayList"><String fx:value="Accident"/><String fx:value="Theft"/><String fx:value="Vandalism"/><String fx:value="Other"/></FXCollections></items>
+                                </ComboBox>
+                                <Label text="Description:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <TextArea fx:id="reportDescArea" prefHeight="60" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                <Label text="Officer Name:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <TextField fx:id="officerField" promptText="Officer Name" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                <Button onAction="#handleAddReport" styleClass="module-button" text="Create Report" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            </GridPane>
+                        </TitledPane>
+                        <TitledPane text="📊 All Reports" expanded="true">
+                            <TableView fx:id="reportsTable" styleClass="police-table">
+                                <columns>
+                                    <TableColumn fx:id="reportVehicleCol" text="Vehicle" prefWidth="200"/>
+                                    <TableColumn fx:id="reportDateCol" text="Date" prefWidth="100"/>
+                                    <TableColumn fx:id="reportTypeCol" text="Type" prefWidth="100"/>
+                                    <TableColumn fx:id="officerCol" text="Officer" prefWidth="150"/>
+                                    <TableColumn fx:id="reportActionCol" text="Action" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+                <Tab text="🚨 Violations" closable="false">
+                    <VBox spacing="15.0">
+                        <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+                        <TitledPane text="➕ Add Violation" expanded="false">
+                            <GridPane hgap="10" vgap="10">
+                                <columnConstraints><ColumnConstraints percentWidth="30"/><ColumnConstraints percentWidth="70"/></columnConstraints>
+                                <Label text="Vehicle:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <ComboBox fx:id="violVehicleCombo" promptText="Select vehicle" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label text="Date:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                <DatePicker fx:id="violDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                <Label text="Type:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="violTypeField" promptText="e.g., Speeding" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <Label text="Fine ($):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                <TextField fx:id="violFineField" promptText="Amount" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                <Label text="Status:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <ComboBox fx:id="violStatusCombo" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                                    <items><FXCollections fx:factory="observableArrayList"><String fx:value="Unpaid"/><String fx:value="Paid"/></FXCollections></items>
+                                </ComboBox>
+                                <Button onAction="#handleAddViolation" styleClass="module-button" text="Issue Violation" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            </GridPane>
+                        </TitledPane>
+                        <TitledPane text="📋 All Violations" expanded="true">
+                            <TableView fx:id="violationsTable" styleClass="police-table">
+                                <columns>
+                                    <TableColumn fx:id="violVehicleCol" text="Vehicle" prefWidth="200"/>
+                                    <TableColumn fx:id="violDateCol" text="Date" prefWidth="100"/>
+                                    <TableColumn fx:id="violTypeCol" text="Type" prefWidth="120"/>
+                                    <TableColumn fx:id="violFineCol" text="Fine" prefWidth="80"/>
+                                    <TableColumn fx:id="violStatusCol" text="Status" prefWidth="90"/>
+                                    <TableColumn fx:id="violActionCol" text="Update" prefWidth="100"/>
+                                </columns>
+                            </TableView>
+                        </TitledPane>
+                    </VBox>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+</BorderPane>
